@@ -67,11 +67,12 @@ El archivo `telegraf.conf` configura la entrada MQTT y la salida a InfluxDB:
   topics = ["sensors/#"]
   data_format = "json"
 
-[[outputs.influxdb_v2]]
-  urls = ["http://influxdb:8086"]
-  token = "<TOKEN>"
-  organization = "<ORG>"
-  bucket = "piscina"
+[[outputs.influxdb]]
+  urls = ["http://influxdb:8086"]  # Dirección de InfluxDB
+  database = "piscina"            # Base de datos que usará InfluxDB
+  # username = "admin"              # Usuario de InfluxDB
+  # password = "admin123"            # Contraseña de InfluxDB
+  skip_database_creation = true
 ```
 
 ### 4. InfluxDB
